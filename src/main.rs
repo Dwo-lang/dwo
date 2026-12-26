@@ -1,5 +1,4 @@
-mod lexer;
-mod token;
+use dwo::lexer;
 
 fn main() {
     let inputs = ["12 + 3.5 * (4 - 1)", "2 + $", "1.2.3 + 4"];

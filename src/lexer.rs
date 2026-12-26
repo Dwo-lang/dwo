@@ -28,7 +28,8 @@ pub fn lex(input: &str) -> Result<Vec<Token>, LexError> {
     let mut chars = input.chars().enumerate().peekable(); // can peek at
 
     // look at the next character. stop when the text ends.
-    while let Some(&(col, c)) = chars.peek() {
+    while let Some(&(i, c)) = chars.peek() {
+        let col = i + 1; // columns start at 1 for people
         if c.is_whitespace() {
             // A space is not a token. skip it
             chars.next();
